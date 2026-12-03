@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <color name="orange_500">#DD4819</color>
+    <color name="orange_700">#982400</color>
+    <color name="white">#FFFFFF</color>
+    <color name="teal_200">#00BCD4</color>
+    <color name="teal_700">#00675D</color>
     <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
 </resources>

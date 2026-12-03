@@ -1,5 +1,18 @@
 <resources>
-    <string name="app_name">MVVM-Счётчик</string>
-    <string name="counter">Счётчик: </string>
-    <string name="increment">Увеличить на 1</string>
+    <string name="app_name">Погода</string>
+    <string name="api_key">a737e8bfe3458b517286f44a5abe3152</string>
+    <string name="city_label">Город:</string>
+    <string name="button_name">Начать</string>
+    <string name="temperature">Температура</string>
+    <string name="feels_like">Ощущается как</string>
+    <string name="pressure">Давление</string>
+    <string name="humidity">Влажность</string>
+    <string name="description">Описание</string>
+    <string name="cloudiness">Облачность</string>
+    <string name="wind_direction">Направление ветра</string>
+    <string-array name="cities_array">
+        <item>Москва</item>
+        <item>Санкт-Петербург</item>
+        <item>Екатеринбург</item>
+    </string-array>
 </resources>
