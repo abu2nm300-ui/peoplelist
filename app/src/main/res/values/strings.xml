@@ -1,22 +1,32 @@
 <resources>
-    <string name="app_name">Погода</string>
-    <string name="api_key">a737e8bfe3458b517286f44a5abe3152</string>
-    <string name="city_label">Город:</string>
-    <string name="button_name">Начать</string>
-    <string name="temperature">Температура</string>
-    <string name="feels_like">Ощущается как</string>
-    <string name="pressure">Давление</string>
-    <string name="humidity">Влажность</string>
-    <string name="description">Описание</string>
-    <string name="cloudiness">Облачность</string>
-    <string name="wind_direction">Направление ветра</string>
-    <string-array name="cities_array">
-        <item>Москва</item>
-        <item>Санкт-Петербург</item>
-        <item>Екатеринбург</item>
+    <string name="app_name">Список людей</string>
+    <string name="add_person">Добавить человека</string>
+
+    <!-- Имена -->
+    <string-array name="first_names">
+        <item>Иван</item>
+        <item>Пётр</item>
+        <item>Алексей</item>
+        <item>Мария</item>
+        <item>Анна</item>
+        <item>Сергей</item>
+        <item>Ольга</item>
+        <item>Дмитрий</item>
+        <item>Екатерина</item>
+        <item>Николай</item>
     </string-array>
-    <string name="temperature_scale">Шкала температуры</string>
-    <string name="celsius">Цельсий (°C)</string>
-    <string name="fahrenheit">Фаренгейт (°F)</string>
-    <string name="show_wind_direction">Показывать направление ветра</string>
+
+    <!-- Фамилии -->
+    <string-array name="last_names">
+        <item>Иванов</item>
+        <item>Петров</item>
+        <item>Смирнов</item>
+        <item>Кузнецов</item>
+        <item>Попов</item>
+        <item>Соколов</item>
+        <item>Лебедев</item>
+        <item>Козлов</item>
+        <item>Новиков</item>
+        <item>Морозов</item>
+    </string-array>
 </resources>

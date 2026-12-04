@@ -1,166 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
 
-    <data>
-        <variable
-            name="vm"
-            type="com.example.myapplication.MainViewModel" />
-    </data>
-
-    <ScrollView
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="0dp"
+        android:layout_weight="1" />
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
+    <Button
+        android:id="@+id/addButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/add_person" />
 
-            <Spinner
-                android:id="@+id/city_choice"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
-
-            <!-- Выбор шкалы температуры -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="@string/temperature_scale"
-                android:textStyle="bold" />
-
-            <RadioGroup
-                android:id="@+id/rg_temperature_scale"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:checkedButton="@id/rb_celsius">
-
-                <RadioButton
-                    android:id="@+id/rb_celsius"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/celsius" />
-
-                <RadioButton
-                    android:id="@+id/rb_fahrenheit"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:text="@string/fahrenheit" />
-            </RadioGroup>
-
-            <!-- Показывать направление ветра -->
-            <CheckBox
-                android:id="@+id/cb_show_wind_direction"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:checked="@{vm.showWindDirection}"
-                android:text="@string/show_wind_direction" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="@string/temperature"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tv_temperature"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@{vm.temperatureText}" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="@string/feels_like"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tv_feels_like"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@{vm.feelsLikeText}" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="@string/pressure"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tv_pressure"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@{vm.pressureText}" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="@string/humidity"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tv_humidity"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@{vm.humidityText}" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="@string/description"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tv_description"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@{vm.descriptionText}" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="@string/cloudiness"
-                android:textStyle="bold" />
-
-            <ImageView
-                android:id="@+id/iv_cloudiness"
-                android:layout_width="96dp"
-                android:layout_height="96dp"
-                android:contentDescription="@string/cloudiness"
-                app:imageRes="@{vm.cloudinessRes}" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:visibility="@{vm.showWindDirection ? View.VISIBLE : View.GONE}">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:text="@string/wind_direction"
-                    android:textStyle="bold" />
-
-                <ImageView
-                    android:id="@+id/iv_wind_direction"
-                    android:layout_width="96dp"
-                    android:layout_height="96dp"
-                    android:contentDescription="@string/wind_direction"
-                    app:imageRes="@{vm.windDirectionRes}" />
-            </LinearLayout>
-
-        </LinearLayout>
-    </ScrollView>
-</layout>
+</LinearLayout>
