@@ -23,6 +23,44 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />
 
+            <!-- Выбор шкалы температуры -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/temperature_scale"
+                android:textStyle="bold" />
+
+            <RadioGroup
+                android:id="@+id/rg_temperature_scale"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:checkedButton="@id/rb_celsius">
+
+                <RadioButton
+                    android:id="@+id/rb_celsius"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/celsius" />
+
+                <RadioButton
+                    android:id="@+id/rb_fahrenheit"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:text="@string/fahrenheit" />
+            </RadioGroup>
+
+            <!-- Показывать направление ветра -->
+            <CheckBox
+                android:id="@+id/cb_show_wind_direction"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:checked="@{vm.showWindDirection}"
+                android:text="@string/show_wind_direction" />
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -102,19 +140,26 @@
                 android:contentDescription="@string/cloudiness"
                 app:imageRes="@{vm.cloudinessRes}" />
 
-            <TextView
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="@string/wind_direction"
-                android:textStyle="bold" />
+                android:orientation="vertical"
+                android:visibility="@{vm.showWindDirection ? View.VISIBLE : View.GONE}">
 
-            <ImageView
-                android:id="@+id/iv_wind_direction"
-                android:layout_width="96dp"
-                android:layout_height="96dp"
-                android:contentDescription="@string/wind_direction"
-                app:imageRes="@{vm.windDirectionRes}" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/wind_direction"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:id="@+id/iv_wind_direction"
+                    android:layout_width="96dp"
+                    android:layout_height="96dp"
+                    android:contentDescription="@string/wind_direction"
+                    app:imageRes="@{vm.windDirectionRes}" />
+            </LinearLayout>
 
         </LinearLayout>
     </ScrollView>

@@ -13,11 +13,26 @@ class MainViewModel : ViewModel() {
     private val _cityId = MutableLiveData(-1)
     val cityId: LiveData<Int> = _cityId
 
+    // ---- Новые состояния ----
+    private val _isFahrenheit = MutableLiveData(false)      // false = C, true = F
+    val isFahrenheit: LiveData<Boolean> = _isFahrenheit
+
+    private val _showWindDirection = MutableLiveData(true)  // по умолчанию показываем
+    val showWindDirection: LiveData<Boolean> = _showWindDirection
+
+    fun setTemperatureScale(fahrenheit: Boolean) {
+        _isFahrenheit.value = fahrenheit
+    }
+
+    fun setShowWindDirection(show: Boolean) {
+        _showWindDirection.value = show
+    }
+
     val cityCoordinates: Array<Double>
         get() = when (_cityId.value) {
-            0 -> arrayOf(55.7558, 37.6173) // Москва
-            1 -> arrayOf(59.9343, 30.3351) // Санкт-Петербург
-            2 -> arrayOf(56.8389, 60.6057) // Екатеринбург
+            0 -> arrayOf(55.7558, 37.6173)
+            1 -> arrayOf(59.9343, 30.3351)
+            2 -> arrayOf(56.8389, 60.6057)
             else -> arrayOf(55.7558, 37.6173)
         }
 
@@ -32,14 +47,24 @@ class MainViewModel : ViewModel() {
         _weather.value = data
     }
 
-    // Текстовые поля
-    val temperatureText: LiveData<String> = Transformations.map(weather) { it?.main?.temperature?.let { t -> "$t °C" } ?: "—" }
-    val feelsLikeText: LiveData<String> = Transformations.map(weather) { it?.main?.feels_like?.let { t -> "$t °C" } ?: "—" }
+    // ---- Форматирование температуры с учётом шкалы ----
+    private fun formatTemp(celsius: Double?): String {
+        if (celsius == null) return "—"
+        val value = if (_isFahrenheit.value == true) celsius * 9.0 / 5.0 + 32.0 else celsius
+        val unit = if (_isFahrenheit.value == true) "°F" else "°C"
+        return "%.1f %s".format(value, unit)
+    }
+
+    val temperatureText: LiveData<String> =
+        Transformations.map(weather) { formatTemp(it?.main?.temperature) }
+
+    val feelsLikeText: LiveData<String> =
+        Transformations.map(weather) { formatTemp(it?.main?.feels_like) }
+
     val pressureText: LiveData<String> = Transformations.map(weather) { it?.main?.pressure?.let { p -> "$p гПа" } ?: "—" }
     val humidityText: LiveData<String> = Transformations.map(weather) { it?.main?.humidity?.let { h -> "$h %" } ?: "—" }
     val descriptionText: LiveData<String> = Transformations.map(weather) { it?.weather?.weatherInfo?.description ?: "—" }
 
-    // Облачность: картинка зависит от описания
     val cloudinessRes: LiveData<Int> = Transformations.map(weather) { data ->
         val desc = data?.weather?.weatherInfo?.description?.lowercase().orEmpty()
         when {
@@ -52,7 +77,6 @@ class MainViewModel : ViewModel() {
         }
     }
 
-    // Направление ветра: deg 0..360 -> картинка стрелки
     val windDirectionRes: LiveData<Int> = Transformations.map(weather) { data ->
         val deg = data?.wind?.deg ?: 0
         when (((deg % 360) + 360) % 360) {

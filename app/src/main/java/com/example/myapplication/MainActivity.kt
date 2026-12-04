@@ -5,11 +5,13 @@ import android.util.Log
 import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
+import android.widget.CompoundButton
+import android.widget.RadioGroup
 import androidx.appcompat.app.AppCompatActivity
 import androidx.databinding.DataBindingUtil
 import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.observe
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.observe
 import com.example.myapplication.databinding.ActivityMainBinding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -32,6 +34,8 @@ class MainActivity : AppCompatActivity() {
         binding.vm = viewModel
 
         setupCitySpinner()
+        setupTemperatureScale()
+        setupWindDirectionCheckbox()
     }
 
     private fun setupCitySpinner() {
@@ -57,6 +61,21 @@ class MainActivity : AppCompatActivity() {
             if (value >= 0 && binding.cityChoice.selectedItemPosition != value) {
                 binding.cityChoice.setSelection(value)
             }
+        }
+    }
+
+    private fun setupTemperatureScale() {
+        binding.rgTemperatureScale.setOnCheckedChangeListener { _: RadioGroup, checkedId: Int ->
+            when (checkedId) {
+                R.id.rb_celsius -> viewModel.setTemperatureScale(false)
+                R.id.rb_fahrenheit -> viewModel.setTemperatureScale(true)
+            }
+        }
+    }
+
+    private fun setupWindDirectionCheckbox() {
+        binding.cbShowWindDirection.setOnCheckedChangeListener { _: CompoundButton, isChecked: Boolean ->
+            viewModel.setShowWindDirection(isChecked)
         }
     }
 

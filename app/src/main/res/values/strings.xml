@@ -15,4 +15,8 @@
         <item>Санкт-Петербург</item>
         <item>Екатеринбург</item>
     </string-array>
+    <string name="temperature_scale">Шкала температуры</string>
+    <string name="celsius">Цельсий (°C)</string>
+    <string name="fahrenheit">Фаренгейт (°F)</string>
+    <string name="show_wind_direction">Показывать направление ветра</string>
 </resources>
